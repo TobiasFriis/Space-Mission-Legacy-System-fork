@@ -1,12 +1,16 @@
 plugins {
     id("java")
+    id("application")
 }
-
 group = "no.loopacademy"
 version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
+}
+
+application {
+    mainClass.set("no.loopacademy.Main")
 }
 
 dependencies {
