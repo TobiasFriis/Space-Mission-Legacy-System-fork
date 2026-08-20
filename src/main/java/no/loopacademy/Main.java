@@ -5,11 +5,13 @@ public class Main {
 
 
 
-
-        SpaceMission mission = new SpaceMission();
-        mission.runMission();
-        mission.emergencyLog("oxygen leak detected");
-
+        try {
+            SpaceMission mission = new SpaceMission();
+            mission.runMission();
+            mission.emergencyLog("oxygen leak detected");
+        } catch (Exception e) {
+            e.printStackTrace();    
+        }
 
 
 

@@ -5,33 +5,36 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 
 public class SpaceMission {
-    private TelemetryClient client = new TelemetryClient();
+    private TelemetryClient client;
+    private FileWriterInterface fw;
 
-    public void runMission() {
-        try (FileWriter fw = new FileWriter(Config.logFile, true)) {
-            for (int i = 0; i < 5; i++) {
-                TelemetryReading r = client.read();
+    public SpaceMission() throws Exception {
+        this.client = new TelemetryClient();
+        this.fw = new CustomFileWriter(Config.logFile, true);
+    }
 
-                if ("TEMP".equals(r.type)) {
-                    fw.write("Temperature: " + r.value + " C at " + r.timestamp + "\n");
-                } else if ("PRESSURE".equals(r.type)) {
-                    fw.write("Pressure: " + r.value + " kPa at " + r.timestamp + "\n");
-                } else {
-                    fw.write("Unknown reading " + r.type + "\n");
-                }
+    public SpaceMission(FileWriterInterface fw, TelemetryClient client) throws Exception {
+        this.client = client;
+        this.fw = fw;
+    }
 
-                Thread.sleep(1000);
+    public void runMission() throws Exception {
+        for (int i = 0; i < 5; i++) {
+            TelemetryReading r = client.read();
+
+            if ("TEMP".equals(r.type)) {
+                fw.write("Temperature: " + r.value + " C at " + r.timestamp + "\n");
+            } else if ("PRESSURE".equals(r.type)) {
+                fw.write("Pressure: " + r.value + " kPa at " + r.timestamp + "\n");
+            } else {
+                fw.write("Unknown reading " + r.type + "\n");
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+
+            Thread.sleep(1000);
         }
     }
 
-    public void emergencyLog(String message) {
-        try (FileWriter fw = new FileWriter(Config.logFile, true)) {
-            fw.write("EMERGENCY: " + message + " at " + LocalDateTime.now() + "\n");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    public void emergencyLog(String message) throws Exception {
+        fw.write("EMERGENCY: " + message + " at " + LocalDateTime.now() + "\n");
     }
 }
