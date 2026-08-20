@@ -15,5 +15,13 @@ public class CustomFileWriter implements FileWriterInterface {
             e.printStackTrace();
         }
     }
+
+    public void close() {
+        try {
+            fw.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
     
 }

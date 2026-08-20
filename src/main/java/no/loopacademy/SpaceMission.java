@@ -3,6 +3,8 @@ package no.loopacademy;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class SpaceMission {
     private TelemetryClient client;
@@ -18,9 +20,9 @@ public class SpaceMission {
         this.fw = fw;
     }
 
-    public void runMission() throws Exception {
+    public void runMission(Supplier<TelemetryReading> clientReader) throws Exception {
         for (int i = 0; i < 5; i++) {
-            TelemetryReading r = client.read();
+            TelemetryReading r = clientReader.get();
 
             if ("TEMP".equals(r.type)) {
                 fw.write("Temperature: " + r.value + " C at " + r.timestamp + "\n");
@@ -30,11 +32,17 @@ public class SpaceMission {
                 fw.write("Unknown reading " + r.type + "\n");
             }
 
+
             Thread.sleep(1000);
         }
+        fw.close();
     }
 
     public void emergencyLog(String message) throws Exception {
         fw.write("EMERGENCY: " + message + " at " + LocalDateTime.now() + "\n");
+    }
+
+    public TelemetryClient getClient() {
+        return client;
     }
 }

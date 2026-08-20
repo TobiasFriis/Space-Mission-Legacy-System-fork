@@ -7,7 +7,7 @@ public class Main {
 
         try {
             SpaceMission mission = new SpaceMission();
-            mission.runMission();
+            mission.runMission(() -> mission.getClient().read());
             mission.emergencyLog("oxygen leak detected");
         } catch (Exception e) {
             e.printStackTrace();    
