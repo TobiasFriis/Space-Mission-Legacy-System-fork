@@ -24,12 +24,12 @@ public class SpaceMission {
         for (int i = 0; i < 5; i++) {
             TelemetryReading r = clientReader.get();
 
-            if ("TEMP".equals(r.type)) {
-                fw.write("Temperature: " + r.value + " C at " + r.timestamp + "\n");
-            } else if ("PRESSURE".equals(r.type)) {
-                fw.write("Pressure: " + r.value + " kPa at " + r.timestamp + "\n");
+            if ("TEMP".equals(r.getType())) {
+                fw.write("Temperature: " + r.getValue() + " C at " + r.getTimestamp() + "\n");
+            } else if ("PRESSURE".equals(r.getType())) {
+                fw.write("Pressure: " + r.getValue() + " kPa at " + r.getTimestamp() + "\n");
             } else {
-                fw.write("Unknown reading " + r.type + "\n");
+                fw.write("Unknown reading " + r.getType() + "\n");
             }
 
 

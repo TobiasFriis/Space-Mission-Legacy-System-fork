@@ -1,12 +1,9 @@
 package no.loopacademy;
 
 public class TelemetryReading {
-    public String type;   // "TEMP", "PRESSURE", "OXYGEN"
-    public double value;
-    public long timestamp;
-
-    public TelemetryReading() {
-    }
+    private String type;   // "TEMP", "PRESSURE", "OXYGEN"
+    private double value;
+    private long timestamp;
 
     public TelemetryReading(String type, double value, long timestamp) {
         this.type = type;

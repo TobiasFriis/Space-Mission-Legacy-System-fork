@@ -13,10 +13,9 @@ public class TelemetryClient implements ClientReaderInterface {
 
     public TelemetryReading read() {
         Random r = new Random();
-        TelemetryReading t = new TelemetryReading();
-        t.type = r.nextBoolean() ? "TEMP" : "PRESSURE";
-        t.value = r.nextDouble() * 100;
-        t.timestamp = System.currentTimeMillis();
-        return t;
+        String type = r.nextBoolean() ? "TEMP" : "PRESSURE";
+        double value = r.nextDouble() * 100;
+        long timestamp = System.currentTimeMillis();
+        return new TelemetryReading(type, value, timestamp);
     }
 }
